@@ -13,9 +13,16 @@
   // not conventional commits", and that stopped being true: the last twenty commits on main are
   // `build(deps):`, `build(publish)!:` and the like. The sentence outlived its reason, so the preset's
   // `enabled` applies now and Renovate's own pull requests match the repository.
+  //
+  // sborka's `automerge-own` is extended third (2026-12-03), so non-major bumps of the portfolio's
+  // own artefacts (`io.github.youndie.*`) merge themselves on green, the way the harness does. Both
+  // of its preconditions were checked on `main` that day: a pull request runs the build, and a
+  // merge to `main` deploys nothing by itself. A rule below the extends that names one of these
+  // artefacts still wins.
   extends: [
     "github>youndie/sborka",
     "github>youndie/sborka:automerge-harness",
+    "github>youndie/sborka:automerge-own",
   ],
 
   // The catalog's `ktlint` entry is the CLI version, read by build.gradle.kts through
