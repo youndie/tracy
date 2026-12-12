@@ -27,7 +27,7 @@ public class TracyAppender(
     )
     override fun log(loggingEvent: KLoggingEvent) {
         // The host's own output first: whatever happens next must not cost it a line.
-        runCatching { delegate.log(loggingEvent) }
+        val _ = runCatching { delegate.log(loggingEvent) }
         sink.capture(loggingEvent)
     }
 }
@@ -53,19 +53,20 @@ internal fun RecordSink.capture(loggingEvent: KLoggingEvent) {
         if (value != null) builder.field(key, value.toString())
     }
 
-    runCatching {
-        accept(
-            level = level,
-            logger = loggingEvent.loggerName,
-            message = loggingEvent.message.orEmpty(),
-            cause = loggingEvent.cause,
-            builder = builder,
-            trace = null,
-            // Captured, not written through tracy's API: the framework already substituted
-            // its arguments into this string.
-            untrusted = true,
-        )
-    }
+    val _ =
+        runCatching {
+            accept(
+                level = level,
+                logger = loggingEvent.loggerName,
+                message = loggingEvent.message.orEmpty(),
+                cause = loggingEvent.cause,
+                builder = builder,
+                trace = null,
+                // Captured, not written through tracy's API: the framework already substituted
+                // its arguments into this string.
+                untrusted = true,
+            )
+        }
 }
 
 private fun io.github.oshai.kotlinlogging.Level.toTracy(): Level? =

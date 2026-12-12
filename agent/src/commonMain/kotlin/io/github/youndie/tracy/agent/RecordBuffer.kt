@@ -8,6 +8,8 @@ import io.github.youndie.tracy.wire.TemplateCount
 import kotlinx.coroutines.channels.Channel
 import kotlin.concurrent.atomics.AtomicLong
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
+import kotlin.concurrent.atomics.minusAssign
+import kotlin.concurrent.atomics.plusAssign
 
 /**
  * Bounded, thread-safe hand-off between whoever logs and whoever sends.
@@ -45,14 +47,14 @@ public class RecordBuffer(
      */
     public fun offer(line: BatchLine): Boolean {
         val size = estimateBytes(line)
-        producedBytes.fetchAndAdd(size.toLong())
+        producedBytes += size.toLong()
 
         if (pendingBytes.load() + size > maxBytes) {
-            droppedCount.fetchAndAdd(1)
+            droppedCount += 1
             return false
         }
         val accepted = channel.trySend(line to size).isSuccess
-        if (accepted) pendingBytes.fetchAndAdd(size.toLong()) else droppedCount.fetchAndAdd(1)
+        if (accepted) pendingBytes += size.toLong() else droppedCount += 1
         return accepted
     }
 
@@ -65,7 +67,7 @@ public class RecordBuffer(
             val (line, size) = result.getOrNull() ?: break
             out += line
             bytes += size
-            pendingBytes.fetchAndAdd(-size.toLong())
+            pendingBytes -= size.toLong()
             if (bytes >= maxBatchBytes) break
         }
         return out

@@ -78,9 +78,7 @@ public class ToolFacade(
     private fun remember(ids: List<Long>) {
         offered += ids
         while (offered.size > maxRemembered) {
-            val iterator = offered.iterator()
-            iterator.next()
-            iterator.remove()
+            val _ = offered.remove(offered.first())
         }
     }
 

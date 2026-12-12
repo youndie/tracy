@@ -39,7 +39,7 @@ public class TracyProbes(
     private val checks =
         HealthRegistry(
             listOf(
-                storeCheck("sqlite") { db.fetchAll("SELECT 1;").getOrThrow() },
+                storeCheck("sqlite") { val _ = db.fetchAll("SELECT 1;").getOrThrow() },
             ),
         )
 
