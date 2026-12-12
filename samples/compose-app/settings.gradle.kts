@@ -22,7 +22,7 @@ pluginManagement {
 }
 
 plugins {
-    id("io.github.youndie.sborka.settings") version "0.5.0.137"
+    id("io.github.youndie.sborka.settings") version "0.5.0.142"
 }
 
 dependencyResolutionManagement {
