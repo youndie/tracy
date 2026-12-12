@@ -141,7 +141,7 @@ public class Sender(
         "closing the last socket can only fail on the way out, when no sink is left to report to",
     )
     public fun close() {
-        runCatching { client.close() }
+        val _ = runCatching { client.close() }
     }
 
     public companion object {

@@ -9,7 +9,7 @@ public actual fun TracyDelivery.flushWhenBackgrounded(): AutoCloseable {
     val hook = Thread({ runBlocking { stop() } }, "tracy-shutdown-flush")
     Runtime.getRuntime().addShutdownHook(hook)
     return AutoCloseable {
-        runCatching { Runtime.getRuntime().removeShutdownHook(hook) }
+        val _ = runCatching { Runtime.getRuntime().removeShutdownHook(hook) }
     }
 }
 

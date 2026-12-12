@@ -300,7 +300,7 @@ class IngestRoutingTest {
 
                 // The day's table disappears behind the cache's back — which is what eviction did
                 // before it learned to forget, and what any failing statement looks like from here.
-                db.execute("DROP TABLE log_entry_20260801").getOrThrow()
+                val _ = db.execute("DROP TABLE log_entry_20260801").getOrThrow()
 
                 val response = client.send(port, NdJson.encodeBatch(listOf(record(2))), seq = "2")
 

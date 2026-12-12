@@ -24,7 +24,6 @@ kotlin {
 
     iosArm64()
     iosSimulatorArm64()
-    iosX64()
 
     // An app's targets (research-clients K6, M-145). Android as a target of its own rather than the
     // jvm variant Gradle would otherwise hand an Android build: that variant drags CIO into the app

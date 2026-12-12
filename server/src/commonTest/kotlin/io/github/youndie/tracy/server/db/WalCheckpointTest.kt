@@ -23,9 +23,9 @@ class WalCheckpointTest {
             val path = freshPath()
             val db = openDatabase(path, maxConnections = 2)
             val wal = WalCheckpoint(db, path)
-            db.execute("CREATE TABLE t (id INTEGER PRIMARY KEY, blob TEXT);").getOrThrow()
+            val _ = db.execute("CREATE TABLE t (id INTEGER PRIMARY KEY, blob TEXT);").getOrThrow()
             repeat(200) {
-                db.execute("INSERT INTO t (blob) VALUES ('${"x".repeat(400)}');").getOrThrow()
+                val _ = db.execute("INSERT INTO t (blob) VALUES ('${"x".repeat(400)}');").getOrThrow()
             }
             assertTrue(wal.walBytes() > 0, "nothing reached the log at all")
 

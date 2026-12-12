@@ -254,7 +254,7 @@ class TracyPluginTest {
                     "ktlint:kapkan:cancellation-swallowed",
                     "a test capturing the throw it is about; nothing cancels this scope",
                 )
-                runCatching { client.get("http://127.0.0.1:$port/boom") }
+                val _ = runCatching { client.get("http://127.0.0.1:$port/boom") }
             }
 
             val span = agent.drainBatch().filterIsInstance<Span>().singleOrNull()

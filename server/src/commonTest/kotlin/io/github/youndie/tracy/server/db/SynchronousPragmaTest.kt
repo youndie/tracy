@@ -54,7 +54,7 @@ class SynchronousPragmaTest {
                             .maxConnections(POOL)
                             .build(),
                 )
-            db.execute("PRAGMA synchronous = NORMAL;").getOrThrow()
+            val _ = db.execute("PRAGMA synchronous = NORMAL;").getOrThrow()
 
             val seen = db.synchronousOnEveryConnection(POOL)
 

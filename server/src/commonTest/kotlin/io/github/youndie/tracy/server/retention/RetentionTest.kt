@@ -329,14 +329,15 @@ class RetentionTest {
             // ran past `runTest`'s minute on a CI runner, and the sweep does not care how a marker
             // got there.
             writeBatchAt(db, ts = day, seq = 1, records = 0)
-            db
-                .execute(
-                    """
-                    WITH RECURSIVE n(seq) AS (SELECT 2 UNION ALL SELECT seq + 1 FROM n WHERE seq < 10500)
-                    INSERT INTO ingest_batch (instance_id, run, seq, received_at)
-                    SELECT (SELECT instance_id FROM ingest_batch), '', seq, $day FROM n;
-                    """.trimIndent(),
-                ).getOrThrow()
+            val _ =
+                db
+                    .execute(
+                        """
+                        WITH RECURSIVE n(seq) AS (SELECT 2 UNION ALL SELECT seq + 1 FROM n WHERE seq < 10500)
+                        INSERT INTO ingest_batch (instance_id, run, seq, received_at)
+                        SELECT (SELECT instance_id FROM ingest_batch), '', seq, $day FROM n;
+                        """.trimIndent(),
+                    ).getOrThrow()
             assertEquals(10_500, db.scalar("SELECT count(*) FROM ingest_batch"))
             val now = day + 3 * 86_400_000L
 

@@ -29,19 +29,20 @@ public class TracyLogbackAppender(
         val builder = LogBuilder()
         event.mdcPropertyMap.forEach { (key, value) -> builder.field(key, value) }
 
-        runCatching {
-            sink.accept(
-                level = level,
-                logger = event.loggerName,
-                message = event.formattedMessage.orEmpty(),
-                cause = event.throwableProxy?.let { IllegalStateException(it.className + ": " + it.message) },
-                builder = builder,
-                trace = null,
-                // Captured, not written through tracy's API: the framework already substituted
-                // its arguments into this string.
-                untrusted = true,
-            )
-        }
+        val _ =
+            runCatching {
+                sink.accept(
+                    level = level,
+                    logger = event.loggerName,
+                    message = event.formattedMessage.orEmpty(),
+                    cause = event.throwableProxy?.let { IllegalStateException(it.className + ": " + it.message) },
+                    builder = builder,
+                    trace = null,
+                    // Captured, not written through tracy's API: the framework already substituted
+                    // its arguments into this string.
+                    untrusted = true,
+                )
+            }
     }
 }
 
