@@ -17,9 +17,6 @@ sqlx4k = "1.13.1"
 kotlinLogging = "8.0.6"
 koin = "4.2.2"
 logback = "1.6.6"
-ktlintPlugin = "14.2.0"
-# renovate: datasource=maven depName=com.pinterest.ktlint:ktlint-cli
-ktlint = "1.8.0"
 
 [libraries]
 kore-core = { module = "io.github.youndie:kore-core", version.ref = "kore" }
@@ -46,4 +43,3 @@ sborkaKmp = { id = "io.github.youndie.sborka.kmp", version.ref = "sborka" }
 sborkaLint = { id = "io.github.youndie.sborka.lint", version.ref = "sborka" }
 sborkaParity = { id = "io.github.youndie.sborka.parity", version.ref = "sborka" }
 sborkaPublish = { id = "io.github.youndie.sborka.publish", version.ref = "sborka" }
-ktlintPlugin = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintPlugin" }
