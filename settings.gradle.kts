@@ -1,17 +1,8 @@
 pluginManagement {
     repositories {
-        mavenCentral()
-        gradlePluginPortal()
-        // The Android Gradle plugin is published here and nowhere else (M-145: the agent has an Android
-        // target). Filtered: an unfiltered repository takes part in resolving every plugin. Three
-        // groups, because the plugin's own classpath reaches into androidx and com.google.
-        google {
-            content {
-                includeGroupAndSubgroups("com.android")
-                includeGroupAndSubgroups("androidx")
-                includeGroupAndSubgroups("com.google")
-            }
-        }
+        // First, and filtered: an error from any repository in front of it (Central answers GitHub
+        // runners 429) fails the plugin lookup as "was not found", with no status code, though the
+        // plugin is right here. See sborka's docs/migration.md.
         // Written out by hand, and it has to be: `pluginManagement` is evaluated before any settings
         // plugin is applied — including the sborka one, which is fetched through it.
         maven("https://reposilite.kotlin.website/snapshots") {
@@ -22,6 +13,18 @@ pluginManagement {
                 // `ru.workinprogress` any more, and a filter naming a group the server is never asked
                 // about reads as a dependency that is still there.
                 includeGroupByRegex("io\\.github\\.youndie.*")
+            }
+        }
+        mavenCentral()
+        gradlePluginPortal()
+        // The Android Gradle plugin is published here and nowhere else (M-145: the agent has an Android
+        // target). Filtered: an unfiltered repository takes part in resolving every plugin. Three
+        // groups, because the plugin's own classpath reaches into androidx and com.google.
+        google {
+            content {
+                includeGroupAndSubgroups("com.android")
+                includeGroupAndSubgroups("androidx")
+                includeGroupAndSubgroups("com.google")
             }
         }
     }
